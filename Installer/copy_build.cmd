@@ -198,12 +198,14 @@ copy /y %~dp0..\Sandboxie\install\SbieSettings.ini %instPath%\
 
 ECHO Copying Sandboxie Tools
 
-copy /y %~dp0..\SandboxieTools\%archPath%\Release\ImBox.exe %instPath%\
-copy /y %~dp0..\SandboxieTools\%archPath%\Release\ImBox.pdb %instPath%\
-copy /y %~dp0..\SandboxieTools\%archPath%\Release\UpdUtil.exe %instPath%\
-copy /y %~dp0..\SandboxieTools\%archPath%\Release\UpdUtil.pdb %instPath%\
-copy /y %~dp0..\SandboxieTools\%archPath%\Release\MiniDump.exe %instPath%\
-copy /y %~dp0..\SandboxieTools\%archPath%\Release\MiniDump.pdb %instPath%\
+ECHO Copying Sandboxie Tools
+
+REM copy /y %~dp0..\SandboxieTools\%archPath%\Release\ImBox.exe %instPath%\
+REM copy /y %~dp0..\SandboxieTools\%archPath%\Release\ImBox.pdb %instPath%\
+REM copy /y %~dp0..\SandboxieTools\%archPath%\Release\UpdUtil.exe %instPath%\
+REM copy /y %~dp0..\SandboxieTools\%archPath%\Release\UpdUtil.pdb %instPath%\
+REM copy /y %~dp0..\SandboxieTools\%archPath%\Release\MiniDump.exe %instPath%\
+REM copy /y %~dp0..\SandboxieTools\%archPath%\Release\MiniDump.pdb %instPath%\
 
 
 
