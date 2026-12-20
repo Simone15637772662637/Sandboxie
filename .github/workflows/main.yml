@@ -62,9 +62,6 @@ jobs:
       - name: Build SbieShell x64
         run: msbuild /t:restore,build -p:RestorePackagesConfig=true SandboxiePlus\SbieShell\SbieShell.sln /p:Configuration="Release" /p:Platform=x64
 
-      - name: Build Sandboxie-Tools x64
-        run: msbuild /t:build SandboxieTools\SandboxieTools.sln /p:Configuration="Release" /p:Platform=x64 -maxcpucount:8
-
       - name: Add missing languages for Qt6 (issue 1528)
         run: Installer\fix_qt5_languages.cmd x64 build_qt6
 
@@ -76,6 +73,14 @@ jobs:
 
       - name: Merging Build
         run: Installer\copy_build.cmd x64 build_qt6
+
+      - name: Pulisci file non necessari
+        shell: pwsh
+        run: |
+          Remove-Item "Installer\SbiePlus_x64\*.pdb" -Force -ErrorAction SilentlyContinue
+          Remove-Item "Installer\SbiePlus_x64\32\*.pdb" -Force -ErrorAction SilentlyContinue
+          Remove-Item "Installer\SbiePlus_x64\ImBox.*" -Force -ErrorAction SilentlyContinue
+          Remove-Item "Installer\SbiePlus_x64\MiniDump.*" -Force -ErrorAction SilentlyContinue
 
       - name: Upload Sandboxie x64
         uses: actions/upload-artifact@v7.0.2
